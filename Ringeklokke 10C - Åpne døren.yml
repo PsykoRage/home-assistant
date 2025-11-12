@@ -1,0 +1,23 @@
+alias: Ringeklokke 10C - Åpne døren
+description: Unlocks door on button press – only if door is closed.
+triggers:
+  - event_type: mobile_app_notification_action
+    event_data:
+      action: UNLOCK_DOOR
+    trigger: event
+conditions:
+  - condition: state
+    entity_id: binary_sensor.esp32_kortleser_port_d_rstatus
+    state:
+      - "off"
+actions:
+  - action: lock.unlock
+    target:
+      entity_id: lock.esp32_kortleser_port_dorlas
+    data: {}
+  - delay: "00:00:01"
+  - action: notify.mobile_app_a063
+    data:
+      title: Dør låst opp
+      message: Døren er åpnet. Låser automatisk.
+mode: single
